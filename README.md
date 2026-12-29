@@ -4,7 +4,9 @@
 
 ![Chroma Escape](preview.png)
 
-A responsive sliding-block browser puzzle with original visuals and 48 deterministic, solvable levels. Inspired by the matching-exit puzzle genre; not affiliated with Rollic or Color Block Jam.
+Chroma Escape is a free color block puzzle game you play in your browser, on a computer or phone. Slide each block to the exit that matches its color, across 48 levels in four collections. There are no ads, purchases or accounts.
+
+Every level has a tested solution. The game has its own visuals and is inspired by the matching-exit puzzle genre; it isn't affiliated with Rollic or Color Block Jam.
 
 ## Version 4 — Inferno and boosters
 
