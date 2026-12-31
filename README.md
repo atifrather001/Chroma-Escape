@@ -4,7 +4,7 @@
 
 ![Chroma Escape](preview.png)
 
-Chroma Escape is a free color block puzzle game for your browser, on a computer or phone. Slide every block out through the door of its color before the clock runs out. There are no ads, purchases or accounts, and it can be added to a phone's home screen and played offline.
+Chroma Escape is a free color block puzzle game for your browser, on a computer or phone. Slide every block out through the door of its color before the clock runs out. There are no ads, purchases or accounts, and it can be added to a phone's home screen and played offline. Blocks crunch through their door row by row, and Android phones vibrate along with it. iPhone browsers do not allow vibration.
 
 It is inspired by the color-block genre. The artwork, sound, name and levels are original, and it is not affiliated with Rollic or Color Block Jam.
 

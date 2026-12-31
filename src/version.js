@@ -1,4 +1,4 @@
-export const VERSION = '5.0.0', REPO = 'atifrather001/chroma-escape';
+export const VERSION = '5.1.0', REPO = 'atifrather001/chroma-escape';
 const newer = (a, b) => { const p = v => v.replace(/^v/, '').split('.').map(Number), [x, y] = [p(a), p(b)]; for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
 /** Asks GitHub for the latest published release. */
 export async function checkForUpdates() {

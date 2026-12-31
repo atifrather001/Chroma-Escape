@@ -18,7 +18,7 @@ const SHAPES = {
   small: [box(1, 1), box(2, 1), box(1, 2)],
   mid: [box(2, 1), box(1, 2), box(3, 1), box(1, 3), box(2, 2), box(2, 2)],
   ell: [S(['#.', '##']), S(['.#', '##']), S(['##', '#.']), S(['##', '.#'])],
-  big: [box(3, 2), box(2, 3), S(['#..', '###']), S(['..#', '###']), S(['#.', '#.', '##']), S(['.#', '.#', '##']), S(['.#.', '###']), S(['###', '.#.']), S(['#.', '##', '#.']), S(['.#', '##', '.#']), S(['##.', '.##']), S(['#.', '##', '.#'])],
+  big: [box(3, 2), box(2, 3), S(['#..', '###']), S(['..#', '###']), S(['#.', '#.', '##']), S(['.#', '.#', '##']), S(['.#.', '###']), S(['###', '.#.']), S(['#.', '##', '#.']), S(['.#', '##', '.#']), S(['##.', '.##']), S(['#.', '##', '.#']), S(['.#.', '###', '.#.']), S(['#..', '#..', '###']), S(['###', '#..', '#..']), box(4, 1), box(1, 4)],
 };
 
 function outline(w, h, r, fancy) {
@@ -65,6 +65,11 @@ export function candidate(spec, r) {
     if (es.some(e => used.has(e)) || perSide[D.d] > spec.doors / 3) continue;
     es.forEach(e => used.add(e)); perSide[D.d]++;
     L.doors.push({ ...D, c: palette[L.doors.length] });
+    // Pair it with its mirror image so boards look composed rather than scattered.
+    if (!spec.mirror || L.doors.length >= spec.doors) continue;
+    const M = { ...D, d: { l: 'r', r: 'l' }[D.d] || D.d, x: D.d === 't' || D.d === 'b' ? w - D.x - D.n : w - 1 - D.x }, ms = edge(M);
+    if (ms.some(e => used.has(e))) continue;
+    ms.forEach(e => used.add(e)); perSide[M.d]++; L.doors.push({ ...M, c: palette[L.doors.length] });
   }
   if (L.doors.length < 2) return null;
   if (!L.doors.some(d => d.n > 1)) return null;
@@ -105,7 +110,10 @@ export function candidate(spec, r) {
     const kind = t > 600 ? 'small' : r() < spec.big ? 'big' : r() < spec.ell ? 'ell' : r() < .8 ? 'mid' : 'small', s = pick(SHAPES[kind]);
     if (filled + s.length > goal + 1) continue;
     const c = colorFor(s); if (c === null) continue;
-    put(s, { c });
+    const b = put(s, { c }); if (!b || !spec.mirror || t > 750) continue;
+    const [bw] = E.size({ s }), mx = w - bw - b.x; if (mx === b.x) continue;
+    const m = s.map(([x, y]) => [bw - 1 - x, y]).sort((p, q) => p[1] - q[1] || p[0] - q[0]);
+    const mc = r() < .55 && fitsDoor(m, c) ? c : colorFor(m); if (mc !== null) put(m, { c: mc }, [mx, b.y]);
   }
   if (filled < goal - 2) return null;
   // Drop doors nothing uses.

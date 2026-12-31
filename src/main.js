@@ -9,17 +9,18 @@ import { confetti } from './confetti.js';
 import { VERSION, REPO, checkForUpdates } from './version.js';
 
 const $ = id => document.getElementById(id), LAST = CAMPAIGN.length;
-const WORLDS = [['Toy Box', '#4a3bb0', '#141a44'], ['Frost Bay', '#1f7fb8', '#0d2146'], ['Key Harbor', '#7a3aa8', '#1c1244'], ['Fuse Canyon', '#b0532c', '#2b1233'], ['Velvet Stage', '#a02c5c', '#241036'], ['Ivy Works', '#23805a', '#0c2436'], ['Clock Tower', '#8a6a1f', '#23183a'], ['Mirror Lake', '#2b6fb0', '#101a4a'], ['Stone Garden', '#5c6484', '#151a36'], ['Prism Peak', '#8f35c9', '#160f45']];
+const WORLDS = [['Toy Box', '#e6eefe', '#c9dafb'], ['Frost Bay', '#e2f6fd', '#bfe3f7'], ['Key Harbor', '#efe8fe', '#d6c9fa'], ['Fuse Canyon', '#fff0df', '#fbd6b4'], ['Velvet Stage', '#fde8f1', '#f7c8dd'], ['Ivy Works', '#e6f8e6', '#c3e8c8'], ['Clock Tower', '#fdf6d9', '#f5e2a4'], ['Mirror Lake', '#e0f3fb', '#b9daf5'], ['Stone Garden', '#eef0f5', '#d0d6e4'], ['Prism Peak', '#f6e6fd', '#d3ccfb']];
 const TIER = [['', ''], ['Hard', 'hard'], ['Super hard', 'super']];
 const BOOST = {
-  freeze: { name: 'Freeze', lv: 6, price: 80, how: 'Stops the clock for 10 seconds. Bombs stop too.', svg: '<path d="M20 4v32M6 12l28 16M34 12 6 28M20 10l-5-4M20 10l5-4M20 30l-5 4M20 30l5 4" stroke="#0b4a78" stroke-width="7"/><path d="M20 4v32M6 12l28 16M34 12 6 28M20 10l-5-4M20 10l5-4M20 30l-5 4M20 30l5 4" stroke="#b9f0ff" stroke-width="3.500"/>' },
-  hammer: { name: 'Hammer', lv: 10, price: 100, how: 'Tap a block: takes one off its ice, chain, rope or crate. If nothing holds it, smashes it.', svg: '<path d="M21 17 9 35" stroke="#5b3010" stroke-width="8"/><path d="M21 17 9 35" stroke="#d58a45" stroke-width="4.500"/><path d="m13 7 20 12-5 9L8 16z" fill="#dfe6f5" stroke="#2b3560" stroke-width="2"/>' },
-  rocket: { name: 'Rocket', lv: 14, price: 130, how: 'Tap a block to blast it off the board, whatever is holding it.', svg: '<path d="M14 26 6 34l2-10z" fill="#ffb300"/><path d="M12 22C14 12 24 5 35 5c0 11-7 21-17 23z" fill="#fff" stroke="#2b3560" stroke-width="2"/><circle cx="25" cy="15" r="4" fill="#2f6bff" stroke="#2b3560" stroke-width="2"/><path d="m12 22-7 1 6-8M18 28l-1 7 8-6" fill="#ff3d5e" stroke="#2b3560" stroke-width="2"/>' },
-  vacuum: { name: 'Vacuum', lv: 18, price: 180, how: 'Tap a block to clear every block showing that color.', svg: '<path d="M8 6h24l-7 17H15z" fill="#ffc933" stroke="#2b3560" stroke-width="2"/><path d="M15 23h10v6a5 5 0 0 1-10 0z" fill="#ff7a1c" stroke="#2b3560" stroke-width="2"/><path d="M12 11h16M14 16h12" stroke="#b87400" stroke-width="2"/>' },
+  freeze: { name: 'Freeze', lv: 6, price: 80, how: 'Stops the clock for 10 seconds. Bombs stop too.', svg: '<circle cx="20" cy="22" r="13" fill="#eafaff" stroke="#1578c8" stroke-width="4"/><path d="m9 9-3 4M31 9l3 4" stroke="#1578c8" stroke-width="5"/><path d="M20 14v8l5 3" stroke="#d3142c" stroke-width="3"/><path d="M8 25c1 7 3 9 4 9s1-3 3-3 2 6 4 6 2-5 4-5 2 3 4 3 4-4 5-10c-7 4-17 4-24 0z" fill="#8fe3ff" stroke="#fff" stroke-width="1.500"/>' },
+  hammer: { name: 'Hammer', lv: 10, price: 100, how: 'Tap a block: takes one off its ice, chain, rope or crate. If nothing holds it, smashes it.', svg: '<path d="M21 18 10 35" stroke="#a85200" stroke-width="9"/><path d="M21 18 10 35" stroke="#ff9a2e" stroke-width="6"/><path d="m12 8 18 10" stroke="#b64a00" stroke-width="13" stroke-linecap="butt"/><path d="m12 8 18 10" stroke="#ff7612" stroke-width="10" stroke-linecap="butt"/><path d="m8 5.500 5 3M29 17.500l5 3" stroke="#2c7306" stroke-width="17" stroke-linecap="butt"/><path d="m8.500 5.800 4 2.400M29.500 17.800l4 2.400" stroke="#5cc81d" stroke-width="13" stroke-linecap="butt"/>' },
+  rocket: { name: 'Rocket', lv: 14, price: 130, how: 'Tap a block to blast it off the board, whatever is holding it.', svg: '<path d="M13 26 4 36l3-13z" fill="#ffb41f" stroke="#ff7612" stroke-width="2"/><path d="m13 18-8 3 7 5M22 27l-3 8-5-7" fill="#ff7612" stroke="#b64a00" stroke-width="1.500"/><path d="M11 23 24 9l7 7-14 13z" fill="#7a3ce2" stroke="#4c1c9e" stroke-width="2"/><path d="M23 10c3-4 8-6 13-6 0 5-2 10-6 13z" fill="#ffb41f" stroke="#c27a00" stroke-width="2"/><path d="m17 17 6 6" stroke="#ffb41f" stroke-width="3"/>' },
+  vacuum: { name: 'Vacuum', lv: 18, price: 180, how: 'Tap a block to clear every block showing that color.', svg: '<path d="M18 12c0-9 14-10 15 0v14" stroke="#4c1c9e" stroke-width="6"/><path d="M18 12c0-9 14-10 15 0v14" stroke="#7a3ce2" stroke-width="3.500"/><path d="M27 27h11l2 8H25z" fill="#ffb41f" stroke="#c27a00" stroke-width="1.500"/><path d="M6 32V21c0-11 18-11 18 0v11z" fill="#1ba9ec" stroke="#0a6da6" stroke-width="2"/><path d="M5 29h20v5H5z" fill="#ffb41f" stroke="#c27a00" stroke-width="1.500"/><circle cx="15" cy="20" r="3.500" fill="#dff6ff" stroke="#0a6da6" stroke-width="1.500"/><circle cx="9" cy="35.500" r="3" fill="#1744ea"/><circle cx="21" cy="35.500" r="3" fill="#1744ea"/>' },
 };
 const icon = k => `<svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BOOST[k].svg}</svg>`;
 const COIN = '<i class="ic coin"></i>', HEART = '<i class="ic heart"></i>';
 const board = new Board($('board'));
+board.onRow = n => play('crunch', n); board.onThrough = () => play('exit', G?.combo || 0);
 let G = null;       // the level being played
 let onClose = null; // what the open dialog does when dismissed
 const relaxed = () => S.set.relaxed;
@@ -87,7 +88,7 @@ function showAlbum() {
 // ---- Shop and hearts ---------------------------------------------------------------------
 function shop(back = home, only) {
   const h = hearts();
-  sheet(`<h2>Shop</h2><p>Coins only, earned by playing. You have ${COIN.replace('ic coin', 'ic coin" style="width:20px;height:20px;vertical-align:-4px')} <b>${S.coins}</b></p>${Object.entries(BOOST).filter(([k]) => !only || k === only).map(([k, b]) => `<div class="row">${icon(k)}<div>${b.name} <span style="color:var(--gold)">×${S.boosts[k]}</span><small>${b.how}</small></div><button class="buy" data-buy="${k}" ${S.lv < b.lv || S.coins < b.price ? 'disabled' : ''}>${S.lv < b.lv ? 'Lv ' + b.lv : b.price + ' ¢'}</button></div>`).join('')}${only ? '' : `<div class="row">${HEART}<div>Refill hearts<small>${h.n} of ${HEARTS}. One comes back every 20 minutes.</small></div><button class="buy" id="refill" ${h.n >= HEARTS || S.coins < 100 ? 'disabled' : ''}>100 ¢</button></div>`}`, { then: back });
+  sheet(`<h2>Shop</h2><p>Coins only, earned by playing. You have ${COIN.replace('ic coin', 'ic coin" style="width:20px;height:20px;vertical-align:-4px')} <b>${S.coins}</b></p>${Object.entries(BOOST).filter(([k]) => !only || k === only).map(([k, b]) => `<div class="row">${icon(k)}<div>${b.name} <span style="color:#c27a00">×${S.boosts[k]}</span><small>${b.how}</small></div><button class="buy" data-buy="${k}" ${S.lv < b.lv || S.coins < b.price ? 'disabled' : ''}>${S.lv < b.lv ? 'Lv ' + b.lv : b.price + ' ¢'}</button></div>`).join('')}${only ? '' : `<div class="row">${HEART}<div>Refill hearts<small>${h.n} of ${HEARTS}. One comes back every 20 minutes.</small></div><button class="buy" id="refill" ${h.n >= HEARTS || S.coins < 100 ? 'disabled' : ''}>100 ¢</button></div>`}`, { then: back });
   document.querySelectorAll('[data-buy]').forEach(e => e.onclick = () => { const k = e.dataset.buy; if (S.coins < BOOST[k].price) return; S.coins -= BOOST[k].price; S.boosts[k]++; save(); play('coin'); shop(back, only); });
   on('refill', () => { if (S.coins < 100) return; S.coins -= 100; give({ hearts: 1 }); shop(back); });
 }
@@ -129,7 +130,7 @@ function ask(lv) {
   if (!relaxed() && !hearts().n) return noHearts();
   const L = CAMPAIGN[lv - 1], h = head(), rb = lv === S.lv && S.rain >= 10; if (!L.tier && !h.secs && !rb) return begin(lv);
   const lines = []; if (h.secs) lines.push(`🔥 Streak bonus: +${h.secs} seconds${h.rocket ? ' and a free Rocket' : ''}`); if (rb) lines.push('🌈 Rainbow block ready: it fits any door');
-  sheet(`<h2>Level ${lv}</h2>${L.tier ? `<p><b style="color:${L.tier > 1 ? '#ff8b99' : '#d29aff'}">${TIER[L.tier][0]} level.</b> Pays ${L.tier > 1 ? 'triple' : 'double'}.</p>` : ''}${lines.map(l => `<div class="row"><div>${l}</div></div>`).join('')}<button class="big ${TIER[L.tier][1]}" id="go">Play</button>`); on('go', () => { shut(false); begin(lv); });
+  sheet(`<h2>Level ${lv}</h2>${L.tier ? `<p><b style="color:${L.tier > 1 ? '#d3142c' : '#7a3ce2'}">${TIER[L.tier][0]} level.</b> Pays ${L.tier > 1 ? 'triple' : 'double'}.</p>` : ''}${lines.map(l => `<div class="row"><div>${l}</div></div>`).join('')}<button class="big ${TIER[L.tier][1]}" id="go">Play</button>`); on('go', () => { shut(false); begin(lv); });
 }
 
 // ---- Playing ---------------------------------------------------------------------------------
@@ -138,7 +139,7 @@ function begin(lv) {
   $('home').hidden = true; $('game').hidden = false; theme(lv || S.lv);
   G = { lv, L, s: E.start(L), t: relaxed() ? Infinity : L.t + (h.secs || 0), elapsed: 0, running: false, over: false, frozen: 0, used: 0, moves: 0, combo: 0, comboAt: 0, chains: 0, free: { rocket: h.rocket || 0 }, arm: null, total: E.total(L), conts: 0, lost: false, relaxed: relaxed() };
   if (lv && lv === S.lv && S.rain >= 10) { const o = L.blocks.map((_, i) => i).filter(i => E.active(G.s, i) && !L.blocks[i].stone && !L.blocks[i].link && !L.blocks[i].inner && !L.blocks[i].key && !L.blocks[i].sci); if (o.length) { G.s.rainbow = o[Math.floor(Math.random() * o.length)]; G.rainbow = true; } }
-  $('level').textContent = lv ? `Level ${lv}` : 'Daily puzzle'; $('tag').textContent = G.relaxed ? 'Relaxed' : TIER[L.tier][0]; $('tag').className = TIER[L.tier][1];
+  $('level').textContent = lv || 'Daily'; $('level').classList.toggle('word', !lv); $('tag').textContent = G.relaxed ? 'Relaxed' : TIER[L.tier][0]; $('tag').className = TIER[L.tier][1];
   $('dialog').open && shut(false); $('stage').classList.remove('hide'); $('frost').classList.remove('on'); $('toast').classList.remove('on');
   for (const k in BOOST) if (S.lv >= BOOST[k].lv && !S.given[k]) { S.given[k] = 1; S.boosts[k] += 2; G.gave = k; } save();
   size(); board.symbols = S.set.symbols; board.elapsed = 0; board.load(L, G.s); boosts(); hud(); teach();
@@ -148,13 +149,13 @@ function teach() {
   const id = obstacles(G.L).find(o => !S.seen[o]);
   if (id) { S.seen[id] = 1; save(); return lesson(id, teach); }
   if (G.gave) { const k = G.gave; G.gave = null; sheet(`<h2>New booster: ${BOOST[k].name}</h2><div class="prize"><div>${icon(k)}×2</div></div><p>${BOOST[k].how}</p><button class="big" id="ok">Got it</button>`); on('ok', () => shut()); return; }
-  if (G.lv === 1) toast('Drag each block out through the door of its color');
+  if (G.lv === 1) { toast('Swipe each block to its gate'); if (!G.moves) board.hint = 0; }
 }
 let demoStop; function lesson(id, then) {
   const [name, text] = INFO[id]; sheet(`<h2>${name}</h2><div class="demo"><canvas id="demo"></canvas></div><p>${text}</p><button class="big" id="ok">Got it</button>`, { then }); demo($('demo'), id); on('ok', () => shut());
 }
 function demo(cv, id) {
-  demoStop?.(); const L = structuredClone(INFO[id][2]), b = new Board(cv); b.symbols = S.set.symbols; b.load(L, E.start(L)); b.fit(300, 200); let n = 0;
+  demoStop?.(); const L = structuredClone(INFO[id][2]), b = new Board(cv, true); b.symbols = S.set.symbols; b.load(L, E.start(L)); b.fit(300, 200); let n = 0;
   const t = setInterval(() => { if (!cv.isConnected || !$('dialog').open) return stop(); n = (n + 1) % 6; b.s = E.start(L); b.s.cleared = Math.min(n, 5); if (id === 'layer' && n % 2) b.s.peel[0] = 1; if (['chain', 'lockdoor'].includes(id) && n % 4 > 1) { b.s.keys = 1; b.s.st[1] = E.GONE; } if (id === 'rope' && n % 4 > 1) { b.s.sci = 4; b.s.st[1] = E.GONE; } if (id === 'queue') b.s.dq[0] = n % 3; if (id === 'plate' && n % 2) { b.s.x[0] = 3; } if (id === 'lift') { const k = n % 3; for (let i = 0; i < k; i++) { b.s.st[i] = E.GONE; b.s.st[i + 1] = E.ACTIVE; } } if (id === 'box' && n % 4 > 1) b.s.st[0] = E.GONE; if (id === 'arrow') { b.s.x[0] = [1, 2, 1, 0, 0, 1][n]; b.s.y[1] = [0, 1, 1, 0, 0, 0][n]; } b.dirty = true; }, 900);
   let raf = requestAnimationFrame(function f(now) { b.frame(now); raf = requestAnimationFrame(f); }); const stop = () => { clearInterval(t); cancelAnimationFrame(raf); }; demoStop = stop;
 }
@@ -163,7 +164,7 @@ function hud() {
   $('clock').classList.toggle('low', !G.relaxed && left <= 15 && !G.over); $('clock').classList.toggle('iced', G.frozen > 0); $('meter').style.width = (1 - E.left(G.L, G.s) / G.total) * 100 + '%';
 }
 function boosts() {
-  $('boosts').innerHTML = Object.entries(BOOST).map(([k, b]) => { const lock = S.lv < b.lv, n = S.boosts[k] + (G.free[k] || 0); return `<button class="boost ${lock ? 'locked' : n ? '' : 'empty'} ${G.arm === k ? 'on' : ''}" data-b="${k}" aria-label="${b.name}, ${lock ? 'unlocks at level ' + b.lv : n + ' left'}" aria-pressed="${G.arm === k}">${icon(k)}${lock ? 'Lv ' + b.lv : b.name}${lock ? '' : `<em>${n || '+'}</em>`}</button>`; }).join('');
+  $('boosts').innerHTML = Object.entries(BOOST).map(([k, b]) => { const lock = S.lv < b.lv, n = S.boosts[k] + (G.free[k] || 0); return `<button class="boost ${lock ? 'locked' : n ? '' : 'empty'} ${G.arm === k ? 'on' : ''}" data-b="${k}" aria-label="${b.name}, ${lock ? 'unlocks at level ' + b.lv : n + ' left'}" aria-pressed="${G.arm === k}">${icon(k)}${lock ? 'Lv ' + b.lv : ''}${lock ? '' : `<em>${n || '+'}</em>`}</button>`; }).join('');
 }
 $('boosts').onclick = e => {
   const k = e.target.closest('[data-b]')?.dataset.b; if (!k || !G || G.over) return; play('tap');
@@ -228,8 +229,10 @@ const snapshot = () => ({ held: G.L.blocks.map((_, i) => E.active(G.s, i) && (E.
 function depart([i, d], at) {
   const { L } = G, before = snapshot(), col = E.color(L, at, i), dir = L.doors[d].d, b = L.blocks[i], [w, h] = E.size(b), g = drag.g;
   drag = null; board.dragging = undefined; $('board').classList.remove('grab'); G.s = board.s = at; G.moves++;
-  const { gone, up } = E.leave(L, at, i, d); board.exit(i, col, dir); if (gone) board.sel = -1; for (const j of g) if (j !== i) board.place(j, at.x[j], at.y[j]);
-  const now = performance.now(); G.combo = now - G.comboAt < 3200 ? G.combo + 1 : 0; G.comboAt = now; play('exit', G.combo); buzz(15);
+  const { gone, up } = E.leave(L, at, i, d); board.exit(i, col, dir, d); if (gone) board.sel = -1; for (const j of g) if (j !== i) board.place(j, at.x[j], at.y[j]);
+  const now = performance.now(); G.combo = now - G.comboAt < 3200 ? G.combo + 1 : 0; G.comboAt = now; board.hint = null;
+  // Phones that allow it get one short knock per row of studs, then a thump as the block is through.
+  buzz([...Array.from({ length: (dir === 'l' || dir === 'r' ? w : h) * 2 }, () => [22, 38]).flat(), 55]);
   if (G.combo >= 1) { board.pop(['', 'Nice!', 'Sweet!', 'Super!', 'Amazing!', 'Unreal!'][Math.min(5, G.combo)], at.x[i] + w / 2, at.y[i] + h / 2, G.combo > 2); if (G.combo === 3) progress('combo'); }
   if (b.time && gone && !G.relaxed) { G.t += b.time; board.pop(`+${b.time}s`, at.x[i] + w / 2, at.y[i], true); play('unlock'); }
   S.stats.blocks++; progress('blocks'); after(before, up);
@@ -254,13 +257,13 @@ function win() {
     if (!g.relaxed) { if (!S.tries && !g.lost) { S.streak++; S.stats.first++; progress('first'); S.best = Math.max(S.best, S.streak); const m = STREAK.find(([at]) => (S.streak - 1) % 10 + 1 === at); if (m) { for (const k in m[1]) r[k] = (r[k] || 0) + m[1][k]; extra += `<p>🔥 ${S.streak} in a row! Streak prize included.</p>`; } } if (g.L.tier) progress('hard'); if (left >= 20) progress('quick'); }
     S.tries = 0; S.lv++; if (S.lv > 40) S.rain = g.rainbow ? 0 : Math.min(10, S.rain + 1); extra += find(r); if (!g.used) progress('pure');
   }
-  S.stats.wins++; progress('win'); give(r); play('win'); buzz([30, 40, 60]); confetti();
-  const more = first && S.lv <= LAST; setTimeout(() => { if (G !== g) return; sheet(`<h2>${['Well done!', 'Hard level beaten!', 'Super hard, super done!'][g.L.tier]}</h2><p>${daily ? 'Daily puzzle' : `Level ${g.lv}`} cleared in ${plural(g.moves, 'move')}${g.relaxed ? '' : `, ${plural(left, 'second')} to spare`}.</p>${prize(r)}${extra}<button class="big ${more ? TIER[CAMPAIGN[S.lv - 1].tier][1] : ''}" id="next">${more ? `Level ${S.lv}` : 'Continue'}</button>${more ? '<button class="link" id="map-b">Back to map</button>' : ''}`, { close: false, then: () => home() }); document.querySelectorAll('[data-card]').forEach(c => card(c, +c.dataset.card)); on('next', () => { if (more) { shut(false); ask(S.lv); if ($('dialog').open) onClose = home; } else shut(); }); on('map-b', () => shut()); }, 750);
+  S.stats.wins++; progress('win'); give(r); setTimeout(() => { if (G === g) { play('win'); confetti(); } }, 480);
+  const more = first && S.lv <= LAST; setTimeout(() => { if (G !== g) return; sheet(`<h2>${['Well done!', 'Hard level beaten!', 'Super hard, super done!'][g.L.tier]}</h2><p>${daily ? 'Daily puzzle' : `Level ${g.lv}`} cleared in ${plural(g.moves, 'move')}${g.relaxed ? '' : `, ${plural(left, 'second')} to spare`}.</p>${prize(r)}${extra}<button class="big ${more ? TIER[CAMPAIGN[S.lv - 1].tier][1] : ''}" id="next">${more ? `Level ${S.lv}` : 'Continue'}</button>${more ? '<button class="link" id="map-b">Back to map</button>' : ''}`, { close: false, then: () => home() }); document.querySelectorAll('[data-card]').forEach(c => card(c, +c.dataset.card)); on('next', () => { if (more) { shut(false); ask(S.lv); if ($('dialog').open) onClose = home; } else shut(); }); on('map-b', () => shut()); }, 1050);
 }
 function find(r) {
   if (S.album.length >= 36) return ''; const id = Math.floor(Math.random() * 36); if (S.album.includes(id) && Math.random() < .5) { r.coins = (r.coins || 0) + 5; return ''; }
   let pick = id; while (S.album.includes(pick)) pick = (pick + 1) % 36; S.album.push(pick); const set = Math.floor(pick / 6), full = S.album.filter(a => Math.floor(a / 6) === set).length === 6;
-  if (full) { r.coins = (r.coins || 0) + 200; for (const k in BOOST) r[k] = (r[k] || 0) + 1; } return `<div class="row"><canvas data-card="${pick}" style="width:52px;height:52px;background:#0f1638;border-radius:12px"></canvas><div>New brick for your album<small>${SETS[set][0]}${full ? ': set complete!' : ''}</small></div></div>`;
+  if (full) { r.coins = (r.coins || 0) + 200; for (const k in BOOST) r[k] = (r[k] || 0) + 1; } return `<div class="row"><canvas data-card="${pick}" style="width:52px;height:52px;background:#dbe6fb;border-radius:12px"></canvas><div>New brick for your album<small>${SETS[set][0]}${full ? ': set complete!' : ''}</small></div></div>`;
 }
 function explode(i) { const [w, h] = E.size(G.L.blocks[i]); board.burst(G.s.x[i] + w / 2, G.s.y[i] + h / 2, 5, 60, 2.2); board.shake = 2; play('boom'); buzz([80, 40, 120]); fail('Boom!', G.L.blocks[i].tnt ? 'The dynamite counted down to zero.' : 'The bomb went off.', i); }
 function fail(title, text, bomb = -1) {
@@ -289,7 +292,7 @@ $('again').onclick = () => { if (!G || G.over) return; play('tap'); leaveLevel((
 // ---- Settings, guide, about ------------------------------------------------------------------------
 function settings(back = home) {
   const row = (k, t, s) => `<label class="row"><div>${t}<small>${s}</small></div><input class="switch" type="checkbox" data-s="${k}" ${S.set[k] ? 'checked' : ''}></label>`;
-  sheet(`<h2>Settings</h2>${row('sound', 'Sound', 'Block and booster effects')}${row('music', 'Music', 'Soft background tune')}${row('haptics', 'Vibration', 'On phones that support it')}${row('symbols', 'Color symbols', 'Adds a shape to every color, for color-blind play')}${row('relaxed', 'Relaxed mode', 'No clock or hearts, fewer coins, no streak. Applies from the next level')}<button class="big alt" id="guide">Obstacle guide</button><button class="big alt" id="classic">Play the original 48 levels</button><button class="link" id="wipe">Erase all progress</button>`, { then: back });
+  sheet(`<h2>Settings</h2>${row('sound', 'Sound', 'Block and booster effects')}${row('music', 'Music', 'Soft background tune')}${row('haptics', 'Vibration', 'Android phones. iPhone browsers do not allow it')}${row('symbols', 'Color symbols', 'Adds a shape to every color, for color-blind play')}${row('relaxed', 'Relaxed mode', 'No clock or hearts, fewer coins, no streak. Applies from the next level')}<button class="big alt" id="guide">Obstacle guide</button><button class="big alt" id="classic">Play the original 48 levels</button><button class="link" id="wipe">Erase all progress</button>`, { then: back });
   document.querySelectorAll('[data-s]').forEach(e => e.onchange = () => { S.set[e.dataset.s] = e.checked; configure(S.set); board.symbols = S.set.symbols; board.dirty = true; music(); save(); play('tap'); });
   on('guide', () => guide(Object.keys(INFO), () => settings(back))); on('classic', () => { location.href = 'classic/index.html'; });
   on('wipe', () => { sheet('<h2>Erase everything?</h2><p>Levels, coins, boosters and album go back to the start. This cannot be undone.</p><button class="big" id="no">Keep my progress</button><button class="big alt" id="yes">Erase it</button>', { then: back }); on('no', () => shut()); on('yes', () => { wipe(); shut(false); home(); }); });

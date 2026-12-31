@@ -1,1 +1,1 @@
-{"name":"chroma-escape","version":"5.0.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.js classic/tests/*.test.js","start":"node server.js","levels":"node tools/generate.js"}}
+{"name":"chroma-escape","version":"5.1.0","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.js classic/tests/*.test.js","start":"node server.js","levels":"node tools/generate.js"}}

@@ -16,7 +16,9 @@ const SCALE = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568];
 const FX = {
   tap: () => tone(420, 0, .06, { v: .12, type: 'triangle' }), step: () => noise(0, .035, 2200, .1), drop: () => { noise(0, .06, 700, .25); tone(180, 0, .08, { v: .14, to: 110 }); },
   no: () => { tone(170, 0, .1, { type: 'square', v: .06 }); tone(130, .09, .13, { type: 'square', v: .06 }); },
-  exit: n => { const f = SCALE[Math.min(n, SCALE.length - 1)]; noise(0, .22, 900, .3); tone(f, 0, .22, { type: 'triangle', v: .22 }); tone(f * 1.5, .07, .28, { v: .14 }); },
+  exit: n => { const f = SCALE[Math.min(n, SCALE.length - 1)]; noise(0, .16, 2400, .28); tone(95, 0, .16, { v: .4, to: 45 }); tone(f, 0, .22, { type: 'triangle', v: .22 }); tone(f * 1.5, .07, .28, { v: .14 }); },
+  // One row of studs going through the gate: a dry crunch over a low knock, rising as it goes.
+  crunch: n => { noise(0, .055, 1500 + n * 170, .55); noise(.012, .04, 420, .5); tone(120 + n * 14, 0, .06, { type: 'square', v: .09, to: 70 }); },
   crack: () => { noise(0, .12, 4200, .3); tone(2100, .02, .12, { v: .08 }); }, unlock: () => { tone(700, 0, .08, { type: 'triangle' }); tone(1050, .08, .18, { type: 'triangle' }); },
   tick: () => tone(980, 0, .05, { type: 'square', v: .05 }), freeze: () => [0, 1, 2, 3].forEach(i => tone(1600 - i * 230, i * .06, .3, { v: .1 })),
   smash: () => { noise(0, .3, 500, .5); tone(140, 0, .25, { v: .3, to: 50 }); }, rocket: () => { noise(0, .5, 1500, .35); tone(200, 0, .45, { type: 'sawtooth', v: .08, to: 1200 }); }, vacuum: () => { noise(0, .7, 600, .4); tone(150, 0, .6, { type: 'sawtooth', v: .07, to: 700 }); },

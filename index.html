@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#131a40"><title>Chroma Escape: free sliding block puzzle game</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#dfe9fc"><title>Chroma Escape: free sliding block puzzle game</title>
 <meta name="description" content="Chroma Escape is a free sliding block puzzle for your browser. Guide each block to its matching exit across 200 levels, 25 kinds of obstacle and a new puzzle every day.">
 <link rel="canonical" href="https://atifrather001.github.io/chroma-escape/">
 <meta property="og:type" content="website">
@@ -10,7 +10,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Chroma Escape","description":"Chroma Escape is a free sliding block puzzle for your browser. Guide each block to its matching exit across 200 levels, 25 kinds of obstacle and a new puzzle every day.","url":"https://atifrather001.github.io/chroma-escape/","image":"https://atifrather001.github.io/chroma-escape/preview.png","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NexaSecure Cloud and AI"}}</script><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="style.css?v=5"></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Chroma Escape","description":"Chroma Escape is a free sliding block puzzle for your browser. Guide each block to its matching exit across 200 levels, 25 kinds of obstacle and a new puzzle every day.","url":"https://atifrather001.github.io/chroma-escape/","image":"https://atifrather001.github.io/chroma-escape/preview.png","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"NexaSecure Cloud and AI"}}</script><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="style.css?v=5.1"></head>
 <body>
 <div id="home" class="screen">
   <header class="bar"><button id="hearts" class="pill" aria-label="Hearts"><i class="ic heart"></i><b></b><small></small></button><button id="coins" class="pill" aria-label="Coins and shop"><i class="ic coin"></i><b></b><span class="plus">+</span></button><span class="gap"></span><button id="about" class="round" aria-label="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button><button id="settings" class="round" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></header>
@@ -20,12 +20,12 @@
   <div class="dock"><button id="play" class="big"></button></div>
 </div>
 <div id="game" class="screen" hidden>
-  <header class="bar"><button id="pause" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button><div class="where"><b id="level"></b><small id="tag"></small></div><div id="clock" class="clock" role="timer"><i class="ic watch"></i><b></b></div><button id="again" class="round" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3.5v4h-4"/></svg></button></header>
+  <header class="hud"><div class="where"><small>Level</small><b id="level"></b></div><div id="clock" class="clock" role="timer"><span><i class="ic watch"></i>Time</span><b></b></div><button id="again" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3.5v4h-4"/></svg></button><small id="tag"></small></header>
   <div class="meter"><i id="meter"></i></div>
   <div id="stage"><canvas id="board" tabindex="0" role="application" aria-label="Puzzle board. Press Q or E to choose a block and the arrow keys to slide it."></canvas><div id="toast" role="status" aria-live="polite"></div><div id="frost"></div></div>
-  <div id="boosts" aria-label="Boosters"></div>
+  <div class="tools"><div id="boosts" aria-label="Boosters"></div><button id="pause" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></div>
 </div>
 <dialog id="dialog"><button id="close" aria-label="Close">×</button><div id="sheet"></div></dialog>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <noscript>Chroma Escape needs JavaScript.</noscript>
-<script type="module" src="src/main.js?v=5"></script></body></html>
+<script type="module" src="src/main.js?v=5.1"></script></body></html>

@@ -23,7 +23,7 @@ function spec(lv, r, daily) {
   if (e > 40 && !feats.includes('arrow') && !now && r() < .35) feats.push('arrow');
   const small = now && lv > 10;
   return {
-    tier, feats, w, h, fancy: lv > 8 || daily, arrows: 1 + Math.floor(e / 45),
+    tier, feats, w, h, mirror: r() < .88, fancy: lv > 8 || daily, arrows: 1 + Math.floor(e / 45),
     fill: lerp(e, [[1, .3], [3, .42], [10, .6], [40, .7], [100, .76], [200, .78]]) + tier * .025 - (small ? .1 : 0) - (w * h > 70 ? .03 : 0),
     doors: Math.round(lerp(e, [[1, 2], [3, 3], [10, 5], [60, 6], [120, 7], [200, 8]])),
     big: lerp(e, [[1, 0], [8, .1], [60, .25], [200, .3]]), ell: lv < 4 ? 0 : .28,
@@ -33,6 +33,8 @@ function spec(lv, r, daily) {
     search: { stage: 350, budget: 2200 },
   };
 }
+/** Early clocks are roomy and tighten to the solver's pace by level 150. */
+export const ease = lv => lerp(lv, [[1, 2.4], [10, 1.7], [45, 1.4], [150, 1.05], [200, 1]]);
 const enc = s => { const rows = []; for (const [x, y] of s) { rows[y] ??= []; rows[y][x] = '#'; } return rows.map(r => Array.from(r, c => c || '.').join('')).join('/'); };
 
 function build(id, daily) {
@@ -45,10 +47,11 @@ function build(id, daily) {
     if (j) { const m = Math.abs(j.score - sp.want) - (j.peak > 2 ? .5 : 0); if (m < miss) { miss = m; best = { ...j, sp }; } }
     const el = Date.now() - t0;
     // Hard levels get far longer to find a board that really needs untangling.
-    if (best && (miss < 1 && el > 300 || el > (sp.tier ? 32000 : 9000))) break;
+    if (best && (miss < 1 && el > 300 || el > (sp.tier ? 26000 : 8000))) break;
   }
   if (!best) throw Error(`no level for ${id}${daily ? ' daily' : ''}`);
   const { L, path, score, peak, sp: used } = best;
+  if (!daily) L.t = Math.round(L.t * ease(id) / 5) * 5;
   return { id, daily, level: { ...L, tier: used.tier, blocks: L.blocks.map(b => ({ ...b, s: enc(b.s) })) }, path, info: { score, want: Math.round(used.want), peak, n: L.blocks.length, t: L.t, f: used.feats.join('+') } };
 }
 
