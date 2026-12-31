@@ -4,61 +4,46 @@
 
 ![Chroma Escape](preview.png)
 
-Chroma Escape is a free color block puzzle game you play in your browser, on a computer or phone. Slide each block to the exit that matches its color, across 48 levels in four collections. There are no ads, purchases or accounts.
+Chroma Escape is a free color block puzzle game for your browser, on a computer or phone. Slide every block out through the door of its color before the clock runs out. There are no ads, purchases or accounts, and it can be added to a phone's home screen and played offline.
 
-Every level has a tested solution. The game has its own visuals and is inspired by the matching-exit puzzle genre; it isn't affiliated with Rollic or Color Block Jam.
+It is inspired by the color-block genre. The artwork, sound, name and levels are original, and it is not affiliated with Rollic or Color Block Jam.
 
-## Version 4 — Inferno and boosters
+## What's in it
 
-Inferno adds twelve original layouts, each with fourteen pieces occupying 37 of 44 available cells, seven empty cells, axis-restricted pieces, frozen pieces and ordered exits. No block can clear immediately from the starting position. Limits range from 90 to 68 seconds. All layouts have verified unassisted solutions; these are not claims of shortest routes or measured human difficulty. Precomputed layouts keep level loading fast on phones. Regenerate with `node generate-inferno.js`.
+- **200 campaign levels** in ten worlds, with hard and super hard levels along the way, plus **60 daily puzzles** in rotation from level 20.
+- **25 obstacles**, each introduced on its own level with a short animated card: arrows, ice, layers, stars, chains and keys, joined blocks, frozen, shutter, switching, locked, color-queue and pressure-plate doors, ropes and scissors, bombs, time blocks, mystery crates, curtains, ivy, lifts, dynamite, color paths, barriers, color boxes, chameleons and stones.
+- **Four boosters**: Freeze, Hammer, Rocket and Vacuum. They unlock at levels 6, 10, 14 and 18 and are bought with coins earned by playing.
+- **Hearts, coins, first-try streaks** with a head start, daily quests, daily gifts, a rainbow block after every ten wins from level 40, and a 36-brick album.
+- **Relaxed mode** (no clock, no hearts), color symbols for color-blind play, and keyboard controls: Q and E choose a block, the arrow keys slide it, P pauses.
+- The **original 48 levels** (Classic, Advanced, Nightmare, Inferno) are kept as they were in [`classic/`](classic/), with their saved progress. Open them from Settings.
 
-Solid saturated colors replace the earlier pastel palette. Frozen blocks retain their color, with an ice outline and counter. Symbols remain available as a second matching cue.
+Progress is stored in the browser and does not sync between devices.
 
-Four optional boosters, one use each per attempt, are available across the collections:
+## Every level can be beaten
 
-- Freeze: pause the countdown for ten seconds (timed games only).
-- Hammer: reduce a frozen block's remaining requirement by one, or remove an unfrozen block.
-- Rocket: remove one chosen block, including a frozen block.
-- Vacuum: remove every block matching the selected block's color.
-
-Target a piece after choosing Hammer, Rocket or Vacuum. Tap the selected booster again to cancel. Undo restores the board but never refunds a used booster; strict modes also charge the usual five-second Undo penalty. Wins report whether boosters were used. Removing blocks with boosters advances gate and ice counters. No purchases, advertisements or accounts are required.
-
-Booster reference: https://rollic.helpshift.com/hc/de/24-color-block-jam/faq/1232-what-is-a-booster-what-are-they-for/?p=all. Our implementation uses the explicit rules above; it does not promise identical behavior for every original-game obstacle.
-
-## Version 3 — Nightmare
-
-Twelve new boards fill 35 of 44 available cells (about 80%, compared with 26/44 in Advanced). Twelve pieces include an L shape, two coral blocks sharing an exit, and long rectangular blocks. Exit counters enforce a clearing sequence and frozen pieces add constraints. Timers decrease from 120 to 76 seconds across the collection. These limits are an initial challenge setting, not a measured human difficulty rating.
-
-The board remains hidden until Start. Nightmare uses an absolute deadline: menus and background tabs do not pause it, moves are rejected after expiry, and Undo costs five seconds. Restart begins a fresh attempt. Classic and Advanced remain available with their previous progress.
-
-Tests replay complete legal solutions for every new board, validate density and overlap, check ordered exits, and verify deadline and penalty arithmetic. The stored solution witnesses are not claimed to be shortest paths; there is no literal “50× harder” measurement.
-
-Play at https://atifrather001.github.io/chroma-escape/.
-
-## Version 2
-
-The new Advanced collection has twelve 6×8 puzzles with ten blocks, irregular boundaries made from fixed walls, and an L-shaped piece. Level 4 introduces frozen blocks, level 5 introduces locked exits, and later puzzles combine higher counters. Each cleared block reduces all remaining counters by one. Frozen blocks cannot move; locked exits cannot accept blocks until their counters reach zero. These are original, explicitly defined rules inspired by the reference, not a claim of identical Color Block Jam behavior.
-
-The Classic collection retains the original twelve puzzles. Existing completion marks migrate from the previous browser save. Progress remains per device; an in-progress board resets on reload. Use All levels to switch collections or jump directly to a mechanic.
-
-Advanced layouts are constructed from a legal exit arrangement with deterministic legal scrambling. Tests replay the inverse path and clear all pieces while enforcing locks. This proves solvability, not minimum solution length or a perfectly calibrated difficulty curve.
-
-## Play
-
-Drag blocks horizontally or vertically into matching colored exits. Matching symbols provide an additional cue. On desktop, Tab to a block and use arrow keys. Undo, restart, relaxed/timed modes, and a level picker are included. Timers pause while a dialog is open or the tab is hidden. Level completion is stored locally in each browser, not synchronized across devices.
+Levels are built by `tools/make.js` and solved by `src/solver.js`. Only boards the solver can finish without boosters are kept, and the full solution to each is stored in `tests/solutions.json`. The tests replay every solution through the same rules the game uses. Clocks and difficulty labels come from the length of those solutions, not from measured play.
 
 ## Run locally
 
-Requires Node.js 22 or newer for the test suite. No packages or installation required.
+Needs Node.js 22 or newer. There is nothing to install.
 
 ```sh
-npm start
+npm start        # http://127.0.0.1:4173
+npm test
+npm run levels   # rebuild all levels; takes several minutes
 ```
 
-Open http://127.0.0.1:4173. Run `npm test` to check collision rules, boundary rules, deterministic layouts, and a complete solution for every puzzle.
+`node tools/generate.js 12 d3` rebuilds only level 12 and daily puzzle 3. Adding `?dev&level=90` to the address opens any level for testing. `tests/playtest.js` plays every stored solution through the real page with touch events; its first lines say how to run it.
 
-## GitHub Pages
+## Files
 
-Publish the repository's `main` branch at `/` in Settings → Pages. All paths are relative so the game works under a repository subpath. There is no backend, tracking, advertising, or API key.
+| Path | What it does |
+| --- | --- |
+| `src/engine.js` | Rules: movement, doors, obstacles, boosters |
+| `src/solver.js` | Finds and replays solutions |
+| `src/render.js`, `src/audio.js`, `src/confetti.js` | Canvas drawing, synthesized sound, effects |
+| `src/main.js`, `src/save.js`, `src/info.js` | Screens, progress, obstacle guide |
+| `src/levels.js` | Generated levels |
+| `sw.js`, `manifest.webmanifest` | Offline play and home-screen install |
 
-The source uses standard browser modules, Pointer Events, and responsive CSS for modern desktop browsers and iPhone Safari. Physical-device testing is recommended before broader release.
+The site is the `main` branch served by GitHub Pages. All paths are relative.
